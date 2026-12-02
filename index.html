@@ -1399,6 +1399,203 @@
                 width: 100%
             }
         }
+
+        #cbtn {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 35;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--brown);
+            color: #fff;
+            font-size: 26px;
+            box-shadow: 0 10px 26px rgba(74, 52, 42, .35);
+            transition: .2s
+        }
+
+        #cbtn:hover {
+            transform: scale(1.08);
+            background: var(--brown2)
+        }
+
+        #cb {
+            position: fixed;
+            right: 22px;
+            bottom: 96px;
+            z-index: 35;
+            width: 370px;
+            max-width: calc(100% - 24px);
+            height: min(540px, 70vh);
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(74, 52, 42, .3);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(14px);
+            transition: .25s
+        }
+
+        #cb.open {
+            opacity: 1;
+            visibility: visible;
+            transform: none
+        }
+
+        .cbh {
+            background: var(--brown2);
+            color: #F5F1EA;
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .cbh b {
+            display: block;
+            font-size: 15px
+        }
+
+        .cbh small {
+            opacity: .75;
+            font-size: 12px
+        }
+
+        .cbh button {
+            background: none;
+            font-size: 22px;
+            color: inherit
+        }
+
+        #cblog {
+            flex: 1;
+            overflow: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: var(--bg)
+        }
+
+        .m {
+            max-width: 85%;
+            padding: 10px 14px;
+            border-radius: 14px;
+            font-size: 14px;
+            line-height: 1.5;
+            white-space: pre-line;
+            animation: up .3s both
+        }
+
+        .m.bot {
+            background: var(--card);
+            border: 1px solid var(--line);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px
+        }
+
+        .m.user {
+            background: var(--brown);
+            color: #fff;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px
+        }
+
+        .m.typing {
+            color: var(--mute);
+            letter-spacing: 2px
+        }
+
+        .acts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px
+        }
+
+        .acts button,
+        #cbchips button {
+            background: var(--sand);
+            color: var(--brown);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: .2s
+        }
+
+        .acts button:hover,
+        #cbchips button:hover {
+            background: var(--brown);
+            color: #fff
+        }
+
+        #cbchips {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding: 10px 12px 0;
+            background: var(--card)
+        }
+
+        #cbchips button {
+            white-space: nowrap
+        }
+
+        #cbform {
+            display: flex;
+            gap: 8px;
+            padding: 12px;
+            background: var(--card)
+        }
+
+        #cbin {
+            flex: 1;
+            padding: 11px 14px;
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            background: var(--bg);
+            color: var(--ink);
+            font: inherit;
+            font-size: 14px
+        }
+
+        #cbin:focus {
+            outline: 0;
+            border-color: var(--brown);
+            box-shadow: 0 0 0 3px rgba(125, 90, 68, .2)
+        }
+
+        #cbform button {
+            background: var(--brown);
+            color: #fff;
+            border-radius: 22px;
+            padding: 0 18px;
+            font-weight: 600;
+            font-size: 14px
+        }
+
+        #cbform button:hover {
+            background: var(--brown2)
+        }
+
+        @media (max-width:520px) {
+            #cb {
+                right: 12px;
+                bottom: 90px
+            }
+
+            #cbtn {
+                right: 14px;
+                bottom: 14px
+            }
+        }
     </style>
 </head>
 
@@ -1583,50 +1780,110 @@
         <div class="tot"><span>Total</span><span id="total">$0</span></div>
         <button class="btn" id="checkout" style="margin-top:14px;width:100%">Checkout</button>
     </aside>
+    <button id="cbtn" aria-label="Chat with us" aria-expanded="false">💬</button>
+    <section id="cb" aria-label="Chat assistant">
+        <div class="cbh">
+            <div><b>Faria Living Assistant</b><small>Ask about products, shipping &amp; returns</small></div><button
+                id="cbx" aria-label="Close chat">×</button>
+        </div>
+        <div id="cblog" role="log" aria-live="polite"></div>
+        <div id="cbchips"></div>
+        <form id="cbform"><input id="cbin" type="text" placeholder="Type your question..." aria-label="Your message"
+                autocomplete="off"><button>Send</button></form>
+    </section>
     <div id="toast" role="status"></div>
 
     <script>
         var P = [
-            {id: 1, n: 'Luna Sofa', p: 899, c: 'Living Room', r: '4.8 (528)'},
-            {id: 2, n: 'Oak Dining Chair', p: 199, c: 'Dining Room', r: '4.7 (94)'},
-            {id: 3, n: 'Reno Coffee Table', p: 349, c: 'Living Room', r: '4.8 (210)'},
-            {id: 4, n: 'Nordic Bed Frame', p: 799, c: 'Bedroom', r: '4.9 (143)'}
+            { id: 1, n: 'Luna Sofa', p: 899, c: 'Living Room', r: '4.8 (528)' },
+            { id: 2, n: 'Oak Dining Chair', p: 199, c: 'Dining Room', r: '4.7 (94)' },
+            { id: 3, n: 'Reno Coffee Table', p: 349, c: 'Living Room', r: '4.8 (210)' },
+            { id: 4, n: 'Nordic Bed Frame', p: 799, c: 'Bedroom', r: '4.9 (143)' }
         ];
         var CATS = [['Living Room', '🛋️'], ['Bedroom', '🛏️'], ['Dining Room', '🍽️'], ['Office', '💺'], ['Storage', '🗄️'], ['Lighting', '💡'], ['Decor', '🪴'], ['Outdoor', '⛱️']];
-        var IMG = {"cats": ["images/cat-living.jpg", "images/cat-bedroom.jpg", "images/cat-dining.jpg", "images/cat-office.jpg", "images/cat-storage.jpg", "images/cat-lighting.jpg", "images/cat-decor.jpg", "images/cat-outdoor.jpg"], "p": ["images/product-sofa.jpg", "images/product-chair.jpg", "images/product-table.jpg", "images/product-bed.jpg"]};
+        var IMG = { "cats": ["images/cat-living.jpg", "images/cat-bedroom.jpg", "images/cat-dining.jpg", "images/cat-office.jpg", "images/cat-storage.jpg", "images/cat-lighting.jpg", "images/cat-decor.jpg", "images/cat-outdoor.jpg"], "p": ["images/product-sofa.jpg", "images/product-chair.jpg", "images/product-table.jpg", "images/product-bed.jpg"] };
         var cart = {}, liked = {}, cat = null;
-        var $ = function (s) {return document.querySelector(s)};
-        function money(n) {return '$' + n.toLocaleString('en-US')}
-        function toast(t) {var el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(function () {el.classList.remove('show')}, 1600)}
-        function bar() {$('#catbar').innerHTML = CATS.map(function (c, i) {return '<button data-cat="' + c[0] + '" aria-pressed="' + (cat === c[0]) + '"><span class="circ"><img src="' + IMG.cats[i] + '" alt=""></span>' + c[0] + '</button>'}).join('')}
+        var $ = function (s) { return document.querySelector(s) };
+        function money(n) { return '$' + n.toLocaleString('en-US') }
+        function toast(t) { var el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove('show') }, 1600) }
+        function bar() { $('#catbar').innerHTML = CATS.map(function (c, i) { return '<button data-cat="' + c[0] + '" aria-pressed="' + (cat === c[0]) + '"><span class="circ"><img src="' + IMG.cats[i] + '" alt=""></span>' + c[0] + '</button>' }).join('') }
         function shop() {
-            var l = cat ? P.filter(function (x) {return x.c === cat}) : P.slice(0, 4);
+            var l = cat ? P.filter(function (x) { return x.c === cat }) : P.slice(0, 4);
             $('#shoptitle').textContent = cat ? cat : 'Our most loved furniture';
-            $('#products').innerHTML = l.length ? l.map(function (x) {return '<article class="card"><div class="img"><span class="badge">Bestseller</span><img src="' + IMG.p[x.id - 1] + '" alt="' + x.n + '"><button class="heart" data-like="' + x.id + '" aria-label="Save ' + x.n + '" aria-pressed="' + !!liked[x.id] + '">' + (liked[x.id] ? '♥' : '♡') + '</button></div><div class="b"><h3>' + x.n + '</h3><div class="price">' + money(x.p) + '</div><div class="stars">★★★★★ <span style="color:var(--mute)">' + x.r + '</span></div><button class="add" data-add="' + x.id + '">ADD TO CART</button></div></article>'}).join('') : '<p>New pieces for this category are coming soon.</p>';
+            $('#products').innerHTML = l.length ? l.map(function (x) { return '<article class="card"><div class="img"><span class="badge">Bestseller</span><img src="' + IMG.p[x.id - 1] + '" alt="' + x.n + '"><button class="heart" data-like="' + x.id + '" aria-label="Save ' + x.n + '" aria-pressed="' + !!liked[x.id] + '">' + (liked[x.id] ? '♥' : '♡') + '</button></div><div class="b"><h3>' + x.n + '</h3><div class="price">' + money(x.p) + '</div><div class="stars">★★★★★ <span style="color:var(--mute)">' + x.r + '</span></div><button class="add" data-add="' + x.id + '">ADD TO CART</button></div></article>' }).join('') : '<p>New pieces for this category are coming soon.</p>';
         }
         function drawCart() {
             var ids = Object.keys(cart), n = 0, t = 0;
-            $('#items').innerHTML = ids.length ? ids.map(function (i) {var x = P.filter(function (p) {return p.id == i})[0], q = cart[i]; n += q; t += q * x.p; return '<div class="it"><span><img src="' + IMG.p[x.id - 1] + '" alt=""> ' + x.n + '<br><small>' + money(x.p) + '</small></span><span class="qty"><button data-dec="' + i + '" aria-label="Decrease">−</button> ' + q + ' <button data-inc="' + i + '" aria-label="Increase">+</button></span></div>'}).join('') : '<p style="color:var(--mute)">Your cart is empty. Add a piece you like.</p>';
+            $('#items').innerHTML = ids.length ? ids.map(function (i) { var x = P.filter(function (p) { return p.id == i })[0], q = cart[i]; n += q; t += q * x.p; return '<div class="it"><span><img src="' + IMG.p[x.id - 1] + '" alt=""> ' + x.n + '<br><small>' + money(x.p) + '</small></span><span class="qty"><button data-dec="' + i + '" aria-label="Decrease">−</button> ' + q + ' <button data-inc="' + i + '" aria-label="Increase">+</button></span></div>' }).join('') : '<p style="color:var(--mute)">Your cart is empty. Add a piece you like.</p>';
             $('#count').textContent = n; $('#total').textContent = money(t);
         }
         document.addEventListener('click', function (e) {
             var t = e.target.closest('[data-add],[data-inc],[data-dec],[data-like],[data-cat],[data-all]');
             if (t) {
                 var d = t.dataset;
-                if (d.add) {cart[d.add] = (cart[d.add] || 0) + 1; drawCart(); toast('Added to cart')}
-                else if (d.inc) {cart[d.inc]++; drawCart()}
-                else if (d.dec) {if (--cart[d.dec] < 1) delete cart[d.dec]; drawCart()}
-                else if (d.like) {liked[d.like] = !liked[d.like]; shop()}
-                else if (d.cat !== undefined) {cat = (cat === d.cat && t.tagName === 'BUTTON') ? null : d.cat; bar(); shop(); if (t.tagName === 'BUTTON') $('#shop').scrollIntoView({behavior: 'smooth'})}
-                else if (d.all !== undefined) {cat = null; bar(); shop()}
+                if (d.add) { cart[d.add] = (cart[d.add] || 0) + 1; drawCart(); toast('Added to cart') }
+                else if (d.inc) { cart[d.inc]++; drawCart() }
+                else if (d.dec) { if (--cart[d.dec] < 1) delete cart[d.dec]; drawCart() }
+                else if (d.like) { liked[d.like] = !liked[d.like]; shop() }
+                else if (d.cat !== undefined) { cat = (cat === d.cat && t.tagName === 'BUTTON') ? null : d.cat; bar(); shop(); if (t.tagName === 'BUTTON') $('#shop').scrollIntoView({ behavior: 'smooth' }) }
+                else if (d.all !== undefined) { cat = null; bar(); shop() }
             }
         });
-        $('#open').onclick = function () {$('#drawer').classList.add('open')};
-        $('#close').onclick = function () {$('#drawer').classList.remove('open')};
-        $('#checkout').onclick = function () {toast(Object.keys(cart).length ? 'Demo store: checkout is not connected yet' : 'Your cart is empty')};
-        $('#nl').onsubmit = function (e) {e.preventDefault(); toast('Subscribed. Thank you!'); e.target.reset()};
-        var hd = document.querySelector('.hdr'); function sc() {hd.classList.toggle('scrolled', window.scrollY > 40)} addEventListener('scroll', sc, {passive: true}); sc();
+        $('#open').onclick = function () { $('#drawer').classList.add('open') };
+        $('#close').onclick = function () { $('#drawer').classList.remove('open') };
+        $('#checkout').onclick = function () { toast(Object.keys(cart).length ? 'Demo store: checkout is not connected yet' : 'Your cart is empty') };
+        $('#nl').onsubmit = function (e) { e.preventDefault(); toast('Subscribed. Thank you!'); e.target.reset() };
+        var hd = document.querySelector('.hdr'); function sc() { hd.classList.toggle('scrolled', window.scrollY > 40) } addEventListener('scroll', sc, { passive: true }); sc();
         bar(); shop(); drawCart();
+
+        /* ---- Chatbot: edit the replies below to match your store ---- */
+        var FAQ = {
+            ship: 'We offer free shipping on orders over $499. Smaller orders ship for a flat fee, and delivery usually takes 5-7 working days.',
+            ret: 'You can return any item within 30 days, hassle-free. Items should be unused and in their original packaging.',
+            pay: 'We accept all major cards and secure online payments. Your payment details are always encrypted.',
+            track: 'To track your order, open the confirmation email and click "Track order", or send us your order number and we will check it for you.',
+            contact: 'You can reach our team at hello@farialiving.com, Monday to Saturday, 10am to 7pm.',
+            eco: 'Our furniture uses sustainable, ethically sourced materials like responsibly harvested oak and recycled fabrics, and is built to last.',
+            deal: 'Join our community with the newsletter at the bottom of the page for exclusive offers and early access to new arrivals.'
+        };
+        (function () {
+            var box = document.getElementById('cb'), btn = document.getElementById('cbtn'), log = document.getElementById('cblog'), inp = document.getElementById('cbin'), started = false;
+            var KEYS = { 1: /sofa|couch|luna/, 2: /chair|oak/, 3: /coffee|table|reno/, 4: /bed|frame/ };
+            function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e }
+            function say(role, text, acts) { var m = el('div', 'm ' + role, text); if (acts && acts.length) { var a = el('div', 'acts'); acts.forEach(function (b) { var k = el('button', '', b[0]); k.type = 'button'; k.onclick = b[1]; a.appendChild(k) }); m.appendChild(a) } log.appendChild(m); log.scrollTop = log.scrollHeight }
+            function bot(text, acts) { var t = el('div', 'm bot typing', '...'); log.appendChild(t); log.scrollTop = log.scrollHeight; setTimeout(function () { t.remove(); say('bot', text, acts) }, 450) }
+            function addCart(p) { cart[p.id] = (cart[p.id] || 0) + 1; drawCart(); toast('Added to cart') }
+            function openCart() { document.getElementById('drawer').classList.add('open') }
+            function card(p) { return p.n + ' - ' + money(p.p) + '\nRated ' + p.r }
+            function prodActs(p) { return [['Add to cart', function () { addCart(p); bot('Added ' + p.n + ' to your cart.', [['View cart', openCart]]) }]] }
+            function reply(q) {
+                q = q.toLowerCase();
+                var found = P.filter(function (p) { return KEYS[p.id].test(q) });
+                if (/^(hi|hello|hey|salam|assalam|hola)\b/.test(q)) return bot('Hello! Welcome to Faria Living. How can I help you today?');
+                if (/thank|shukriya|thx/.test(q)) return bot('You are most welcome! Anything else I can help with?');
+                if (/ship|deliver|dispatch/.test(q)) return bot(FAQ.ship);
+                if (/return|refund|exchange|wapas/.test(q)) return bot(FAQ.ret);
+                if (/track|order status|where is my order/.test(q)) return bot(FAQ.track);
+                if (/contact|email|phone|call|whatsapp|human|support|hours|agent/.test(q)) return bot(FAQ.contact);
+                if (/sustain|\beco|material|wood|green/.test(q)) return bot(FAQ.eco);
+                if (/discount|offer|sale|coupon|deal/.test(q)) return bot(FAQ.deal);
+                if (/pay|cash|cod|checkout/.test(q)) return bot(FAQ.pay);
+                if (/add|buy|want|purchase/.test(q) && found.length) { addCart(found[0]); return bot('Done! I added ' + found[0].n + ' (' + money(found[0].p) + ') to your cart.', [['View cart', openCart]]) }
+                var c = CATS.filter(function (x) { return q.indexOf(x[0].toLowerCase()) > -1 || (x[0] === 'Decor' && /decor/.test(q)) })[0];
+                if (c) { cat = c[0]; bar(); shop(); var n = P.filter(function (p) { return p.c === c[0] }).length; document.getElementById('shop').scrollIntoView({ behavior: 'smooth' }); return bot(n ? 'Here are our ' + c[0] + ' pieces. I have scrolled to them for you.' : 'New ' + c[0] + ' pieces are coming soon. Meanwhile, take a look at our bestsellers!') }
+                if (/cart|basket/.test(q)) { var ids = Object.keys(cart); if (!ids.length) return bot('Your cart is empty. Want to see our bestsellers?', [['Show bestsellers', function () { ask('bestsellers') }]]); var t = 0, lines = ids.map(function (i) { var p = P.filter(function (x) { return x.id == i })[0]; t += p.p * cart[i]; return cart[i] + ' x ' + p.n }); return bot('In your cart:\n' + lines.join('\n') + '\nTotal: ' + money(t), [['Open cart', openCart]]) }
+                if (found.length && !/price|cost|qeemat|daam|how much|kitne/.test(q) || found.length === 1) { var p = found[0]; return bot(card(p) + '\nA customer favourite. Would you like it?', prodActs(p)) }
+                if (/price|cost|qeemat|daam|how much|kitne|product|best|popular|show|furniture|recommend/.test(q)) { var l = P.map(function (p) { return p.n + ' - ' + money(p.p) }).join('\n'); return bot('Our bestsellers:\n' + l, P.map(function (p) { return ['Add ' + p.n.split(' ')[0], function () { addCart(p); bot('Added ' + p.n + ' to your cart.', [['View cart', openCart]]) }] })) }
+                bot('I am not sure I understood that. I can help with products, prices, shipping, returns, order tracking and your cart. You can also reach our team: ' + FAQ.contact);
+            }
+            function ask(t) { say('user', t); reply(t) }
+            ['Bestsellers', 'Shipping', 'Returns', 'Track order', 'Talk to support'].forEach(function (t) { var b = el('button', '', t); b.type = 'button'; b.onclick = function () { ask(t) }; document.getElementById('cbchips').appendChild(b) });
+            function toggle(o) { box.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); if (o) { if (!started) { started = true; say('bot', 'Hi, I am the Faria Living assistant. Ask me about our furniture, prices, shipping or returns.') } inp.focus() } }
+            btn.onclick = function () { toggle(!box.classList.contains('open')) };
+            document.getElementById('cbx').onclick = function () { toggle(false); btn.focus() };
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) toggle(false) });
+            document.getElementById('cbform').onsubmit = function (e) { e.preventDefault(); var v = inp.value.trim(); if (!v) return; inp.value = ''; ask(v) };
+        })();
     </script>
 </body>
 
